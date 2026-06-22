@@ -6,7 +6,7 @@ import "./App.css";
 function App() {
   const [roll, setRoll] = useState(0);
   const [subRoll, setSubRoll] = useState(0);
-  const [event, setEvent] = useState({
+  const [event, setEvent] = useState<Event>({
     event: "",
     subeventChoices: "",
     subeventArray: [],
@@ -34,10 +34,12 @@ function App() {
   }
 
   function rollSubEvent() {
-    const rndRoll = getRndInteger(0, event.choices - 1);
-    setSubRoll(() => rndRoll + 1);
-    const newEvent = { ...event, subevent: event.subeventArray[rndRoll] };
-    setEvent(() => newEvent);
+    if (event.choices && event.subeventArray) {
+      const rndRoll = getRndInteger(0, event.choices - 1);
+      setSubRoll(() => rndRoll + 1);
+      const newEvent = { ...event, subevent: event.subeventArray[rndRoll] };
+      setEvent(() => newEvent);
+    }
   }
 
   return (
@@ -52,7 +54,7 @@ function App() {
         </button>
         {/* Zeige Event, wenn ausgewürfelt */}
         <p>{event.event == "" ? "" : event.event}</p>
-        {event.choices > 0 ? (
+        {event.choices && event.choices > 0 ? (
           <button
             type="button"
             className="counter"
